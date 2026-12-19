@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    margin: 0;
+    @apply bg-slate-950 text-slate-100 min-h-screen antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 119, 212, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(0, 210, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.5) 0px, transparent 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Dark Glassmorphic Panels */
+  .glass-panel-dark {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-slate-800/80 shadow-glass-dark rounded-2xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-slate-900/70 backdrop-blur-lg border border-slate-800/60 shadow-lg rounded-2xl hover:border-brand-500/40 hover:shadow-glow-blue transition-all duration-300;
+  }
+
+  .glass-header-dark {
+    @apply bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-40;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-cyan-500 text-white hover:from-brand-700 hover:to-cyan-600 shadow-md shadow-brand-500/20 hover:shadow-glow-cyan hover:-translate-y-0.5 active:translate-y-0;
+  }
+  
+  .btn-secondary {
+    @apply bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700 hover:text-white;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600/90 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm shadow-red-500/20;
+  }
+  
+  .card {
+    @apply bg-slate-900/70 backdrop-blur-lg rounded-2xl shadow-md border border-slate-800/80 p-6;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition-all duration-200;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-all duration-200;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-gradient-to-r from-brand-600 to-cyan-600 text-white shadow-md shadow-brand-600/30 font-semibold;
+  }
+  
+  .sidebar-item-inactive {
+    @apply text-slate-400 hover:bg-slate-800/80 hover:text-slate-100;
+  }
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

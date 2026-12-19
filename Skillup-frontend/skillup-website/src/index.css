@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 min-h-screen antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 119, 212, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(0, 210, 255, 0.06) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Futuristic Glassmorphism Utilities */
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/60 shadow-glass rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 shadow-card-subtle rounded-2xl hover:shadow-glass-hover hover:-translate-y-1 transition-all duration-300 hover:border-brand-200/60;
+  }
+
+  .glass-nav {
+    @apply bg-white/75 backdrop-blur-lg border-b border-white/60 shadow-sm sticky top-0 z-50;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/80 backdrop-blur-lg border border-slate-700/50 text-white shadow-2xl rounded-2xl;
+  }
+
+  /* Futuristic Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-white bg-gradient-to-r from-brand-600 via-brand-500 to-cyan-500 hover:from-brand-700 hover:to-cyan-600 shadow-md shadow-brand-500/25 hover:shadow-glow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-brand-700 bg-white/90 border border-brand-200 hover:bg-brand-50 hover:border-brand-300 shadow-sm transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/60 transition-colors;
+  }
+
+  /* Form Inputs */
+  .form-input {
+    @apply w-full px-4 py-2.5 bg-white/90 border border-slate-200/80 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all duration-200 shadow-sm;
+  }
+
+  /* UNESCO & SDG Badges */
+  .badge-unesco {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200/60 shadow-sm;
+  }
+
+  .badge-sdg-green {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm;
+  }
+
+  .badge-futuristic {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-brand-500/10 to-cyan-500/10 text-brand-700 border border-cyan-300/40;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
